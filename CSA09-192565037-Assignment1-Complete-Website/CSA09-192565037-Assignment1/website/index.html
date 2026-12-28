@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareConnect | Community Health Centre</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✚</span><span>Care<span>Connect</span></span></div>
+  <div class="search"><input id="searchInput" placeholder="Search doctors, specialisations or health concerns"><button onclick="searchDoctors()">Search</button></div>
+  <nav><button class="nav-btn" onclick="showPanel('appointments')">My Appointments</button><button class="nav-btn" onclick="showPanel('login')">Login</button><button class="primary small" onclick="showPanel('register')">Register</button></nav>
+</header>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">YOUR HEALTH, OUR PRIORITY</p><h1>Find the right doctor.<br><em>Book with confidence.</em></h1><p>Explore trusted specialists and reserve an appointment at your community health centre.</p><button class="primary" onclick="document.getElementById('doctors').scrollIntoView({behavior:'smooth'})">Explore Doctors →</button></div>
+  <div class="hero-card"><div class="hero-icon">✚</div><h3>Care that is closer</h3><p>Simple appointments, clear information and support when you need it.</p><div class="hero-stats"><div><b>24/7</b><small>Emergency support</small></div><div><b>Easy</b><small>Online booking</small></div></div></div>
+</section>
+<div class="quick-links"><div>🩺 <b>General Medicine</b><small>Primary care</small></div><div>❤️ <b>Cardiology</b><small>Heart health</small></div><div>🧒 <b>Paediatrics</b><small>Child care</small></div><div>🦴 <b>Orthopaedics</b><small>Bone & joints</small></div><div>👁️ <b>Ophthalmology</b><small>Eye care</small></div></div>
+<main>
+<section class="section-head" id="doctors"><div><p class="eyebrow">OUR MEDICAL TEAM</p><h2>Book an appointment</h2><p class="muted">Choose a specialist and find a convenient time.</p></div><select id="specialityFilter" onchange="renderDoctors()"><option value="">All specialisations</option><option>General Medicine</option><option>Cardiology</option><option>Paediatrics</option><option>Orthopaedics</option><option>Dermatology</option></select></section>
+<div class="doctor-grid" id="doctorGrid"></div>
+<section class="portal-grid">
+ <article class="portal-card"><span class="portal-icon">👩‍⚕️</span><h3>Doctor portal</h3><p>Review appointments, manage availability and view patient details.</p><button class="outline" onclick="showPanel('doctor')">Open doctor dashboard</button></article>
+ <article class="portal-card"><span class="portal-icon">🗂️</span><h3>Reception portal</h3><p>Register walk-in patients, issue tokens and manage the waiting queue.</p><button class="outline" onclick="showPanel('reception')">Open reception dashboard</button></article>
+ <article class="portal-card"><span class="portal-icon">⚙️</span><h3>Admin portal</h3><p>Manage doctors, patient records, appointments and daily reports.</p><button class="outline" onclick="showPanel('admin')">Open admin dashboard</button></article>
+</section>
+</main>
+<footer><b>CareConnect Community Health Centre</b><span>Demo academic project · CSA09 Programming in Java</span></footer>
+<div class="modal-backdrop" id="modal" onclick="backdropClose(event)"><div class="modal"><button class="close" onclick="closePanel()">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
